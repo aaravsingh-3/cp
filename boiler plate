@@ -1,0 +1,89 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+#define int long long 
+#undef INT_MAX
+#define INT_MAX LLONG_MAX
+#undef INT_MIN
+#define INT_MIN LLONG_MIN
+#define endl '\n'
+#define fast_io ios_base::sync_with_stdio(false); cin.tie(NULL); cout.tie(NULL);
+
+typedef long long ll;
+typedef long double ld;
+typedef pair<int, int> pii;
+typedef pair<ll, ll> pll;
+typedef vector<int> vi;
+typedef vector<ll> vl;
+typedef vector<bool> vb;
+typedef pair<int, int> pii; 
+typedef vector<pii> vp; 
+
+#define all(x) (x).begin(), (x).end()
+#define pb push_back
+#define fi first
+#define se second
+#define sz(x) ((int)(x).size())
+#define minV(a) *min_element(all(a))
+#define maxV(a) *max_element(all(a))
+#define f(i, a, b) for (int i = a; i < b; i++)      
+#define rf(i, a, b) for (int i = a; i >= b; i--)    
+#define wf(i, a, b) for (int i = a; i <= b; i++)    
+#define trav(a, x) for (auto &a : x)                
+
+const int M = 1e9 + 7; 
+const int M1 = 998244353;
+const int N = 2e5 + 10;       
+const int INF = 1e18;
+
+#ifndef ONLINE_JUDGE
+#define debug(x...) cerr << "[" << #x << "] = ["; _print(x)
+#else
+#define debug(x...)
+#endif
+
+void _print() { cerr << "]" << endl; }
+template <typename T, typename... V>
+void _print(T t, V... v) { cerr << t; if (sizeof...(v)) cerr << ", "; _print(v...); }
+
+template<typename T> istream& operator>>(istream& is, vector<T>& v) { for (auto& x : v) is >> x; return is; }
+template<typename T> ostream& operator<<(ostream& os, const vector<T>& v) { 
+    for (int i = 0; i < v.size(); ++i) os << v[i] << (i == v.size() - 1 ? "" : " "); return os; 
+}
+
+int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }
+int lcm(int a, int b) { return (a / gcd(a, b)) * b; }
+int fastExpo(int x, int y, int m) {
+    int res = 1; x %= m;
+    while (y > 0) { if (y & 1) res = (res * x) % m; y >>= 1; x = (x * x) % m; }
+    return res;
+}
+int modInverse(int n, int m) { return fastExpo(n, m - 2, m); }
+vb sieve(int n) {
+    vb p(n + 1, true); p[0] = p[1] = false;
+    for (int i = 2; i * i <= n; i++) if (p[i]) for (int j = i * i; j <= n; j += i) p[j] = false;
+    return p;
+}
+vp primeFactors(int n) {
+    vp v;
+    for (int j = 2; j * j <= n; j++) {
+        int cnt = 0; while (n % j == 0) { n /= j; cnt++; }
+        if (cnt) v.pb({j, cnt});
+    }
+    if (n > 1) v.pb({n, 1});
+    return v;
+}
+
+void solve() {
+    
+}
+
+signed main() {
+    fast_io;
+    int t = 1;
+    cin >> t; 
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
